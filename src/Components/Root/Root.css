@@ -1,0 +1,7 @@
+.main-holder{
+    display: flex;
+    gap: 20px;
+    text-align: center;
+    padding-left: 300px;
+    margin: 100px;
+}
