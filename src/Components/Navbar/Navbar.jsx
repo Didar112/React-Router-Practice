@@ -8,6 +8,8 @@ const Navbar = () => {
             <NavLink to='../Laptops'>Laptop</NavLink>
             <NavLink to='../Mobiles'>Mobile</NavLink>
             <NavLink to='/'>Home</NavLink>
+            <NavLink to='../Users'>Users</NavLink>
+            <NavLink to='../User2'>Users 2</NavLink>
         </nav>
     );
 };
