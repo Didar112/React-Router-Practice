@@ -10,6 +10,9 @@ import Mobiles from './Components/Mobiles/Mobiles.jsx';
 import laptops from './Components/Laptops/laptops.jsx';
 import Users from './Components/Users/Users.jsx';
 import User2 from './Components/Users/User2.jsx';
+import UserDetail from './Components/UserDetails/UserDetail.jsx';
+import Posts from './Components/Posts/Posts.jsx';
+import PostDetail from './Components/PostDetaail/PostDetail.jsx';
 
 
 const getUserData = fetch('https://jsonplaceholder.typicode.com/users/1/todos').then(res=>res.json())
@@ -29,8 +32,8 @@ const router = createBrowserRouter([
         path:"Laptops", Component:laptops
       },
       {
-        path: "Users",
-        loader: ()=> fetch('https://jsonplaceholder.typicode.com/users/1/posts'),
+        path: "users",
+        loader: ()=> fetch('https://jsonplaceholder.typicode.com/users'),
         Component: Users
       },
       {
@@ -38,7 +41,24 @@ const router = createBrowserRouter([
         element: <Suspense fallback={<span>Loading....</span>}>
               <User2 getUserData={getUserData}></User2>
         </Suspense> 
-      }  
+      }  ,
+      {
+        path:"users/:userId",
+        loader: ({params})=>   
+          
+          fetch(`https://jsonplaceholder.typicode.com/users/${params.userId}`), 
+        Component: UserDetail
+      },
+      {
+        path:"posts",
+        loader:()=>fetch(`https://jsonplaceholder.typicode.com/posts`),
+        Component: Posts,
+      },
+      {
+        path: "posts/:postId",
+        loader:({params})=>fetch(`https://jsonplaceholder.typicode.com/posts/${params.postId}`),
+        Component: PostDetail
+      }
         
       
     ]
